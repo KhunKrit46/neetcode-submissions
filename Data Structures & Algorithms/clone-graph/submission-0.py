@@ -1,0 +1,29 @@
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val: int = 0, neighbors: Optional[List['Node']] = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+"""
+
+class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+        if not node:
+            return None
+        
+        clones = {}
+
+        def dfs(curr):
+            if curr in clones:
+                return clones[curr]
+            
+            copy = Node(curr.val, None)
+            clones[curr] = copy
+
+            for n in curr.neighbors:
+                copy.neighbors.append(dfs(n))
+            
+            return copy
+        
+        return dfs(node)
+        
